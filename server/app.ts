@@ -286,7 +286,56 @@ export function createApiApp(options: CreateApiRouterOptions): {
     next();
   });
 
-  app.use('/api', express.json({ limit: '20mb' }));
+  // Native JSON body parser (replaces express.json / body-parser to avoid iconv-lite issues on Cloudflare Workers)
+  app.use('/api', (req, res, next) => {
+    const contentType = String(req.headers['content-type'] || '').toLowerCase();
+    if (!contentType.includes('application/json')) {
+      next();
+      return;
+    }
+
+    const MAX_BYTES = 20 * 1024 * 1024; // 20 MB
+    const chunks: Buffer[] = [];
+    let totalBytes = 0;
+    let aborted = false;
+
+    req.on('data', (chunk: Buffer | string) => {
+      if (aborted) return;
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      totalBytes += buf.length;
+      if (totalBytes > MAX_BYTES) {
+        aborted = true;
+        res.status(413).json({ error: 'حجم البيانات المرسلة يتجاوز الحد المسموح (20 ميجابايت).' });
+        req.resume();
+        return;
+      }
+      chunks.push(buf);
+    });
+
+    req.on('end', () => {
+      if (aborted) return;
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
+      if (!raw) {
+        req.body = {};
+        next();
+        return;
+      }
+      try {
+        req.body = JSON.parse(raw);
+        next();
+      } catch {
+        res.status(400).json({ error: 'صيغة بيانات JSON غير صالحة.' });
+      }
+    });
+
+    req.on('error', (err) => {
+      if (!aborted) {
+        aborted = true;
+        next(err);
+      }
+    });
+  });
+
   app.use('/api', verifyCsrfProtection);
 
   // Persist any queued server-store changes before sending API JSON responses.
