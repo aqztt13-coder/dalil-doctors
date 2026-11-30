@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --color-navy-950: #091929;
+  --color-navy-900: #102A43;
+  --color-navy-800: #1B3B5A;
+  --color-teal-600: #0D9488;
+  --color-teal-700: #0F766E;
+  --color-gold-500: #C5A46D;
+  --color-gold-600: #A9864D;
+  --color-surface: #F8FAFC;
+  --color-border-soft: #E9EFF4;
+  --color-ink: #1E293B;
+}
+
+:root {
+  --brand-primary: #102A43;
+  --brand-primary-hover: #1B3B5A;
+  --brand-accent: #0D9488;
+  --brand-accent-hover: #0F766E;
+  --brand-gold: #C5A46D;
+}
+
+:root[data-color-preset="emerald-slate"] {
+  --brand-primary: #0F2922;
+  --brand-primary-hover: #173D33;
+  --brand-accent: #059669;
+  --brand-accent-hover: #047857;
+  --brand-gold: #D4A559;
+}
+
+:root[data-color-preset="royal-gold"] {
+  --brand-primary: #172554;
+  --brand-primary-hover: #1E3A8A;
+  --brand-accent: #B48A45;
+  --brand-accent-hover: #967031;
+  --brand-gold: #D4B475;
+}
+
+@layer base {
+  html {
+    font-family: "Cairo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #1E293B;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0B1522;
+    color: #E2E8F0;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  /* Avoid duplicate clear (x) button alongside custom Arabic RTL clear icons */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* MapLibre GL JS Offline Map Styling */
+.maplibregl-map {
+  font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  direction: ltr;
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: #475569 !important;
+  border-radius: 8px 0 0 0;
+}
+
+.dark .maplibregl-ctrl-attrib {
+  background: rgba(15, 23, 42, 0.86) !important;
+  color: #CBD5E1 !important;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

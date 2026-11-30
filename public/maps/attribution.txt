@@ -1,0 +1,24 @@
+Basra Medical Directory — Offline Geographic Map Attribution
+============================================================
+
+Map Data:
+© OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
+Licensed under the Open Data Commons Open Database License (ODbL 1.0):
+https://opendatacommons.org/licenses/odbl/
+
+Vector Tile Archive:
+Extracted locally from Protomaps Basemaps (OpenStreetMap + Natural Earth, v4.15.2, 2026-11-28)
+Bounding box: Basra Governorate, Iraq (46.55°E–48.68°E, 29.85°N–31.25°N), zoom 0–14.
+https://protomaps.com
+
+Rendering Engine & Styling:
+- MapLibre GL JS (BSD-3-Clause)
+- PMTiles (BSD-3-Clause)
+- Protomaps Basemaps Style Specification (BSD-3-Clause)
+- Noto Sans / Noto Sans Arabic Glyphs (SIL Open Font License 1.1)
+- Mapbox GL RTL Text Plugin (BSD-2-Clause)
+
+Medical Directory Data:
+Bundled locally from the authoritative Basra Medical Directory CSV dataset.
+Location coordinates distinguish strictly between verified landmark/custom coordinates
+and neighborhood-level approximate positions derived from local gazetteer matching.
